@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Piano</title>
+    <style>
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin: 180px auto;
+        }
+
+        h1 {
+            display: flex;
+            justify-content: center;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        #note {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            padding: 10px;
+            margin: 4px;
+            background-color: rgb(211, 211, 211);
+            color: rgb(0, 0, 0);
+            border: 1px solid black;
+            width: 5rem;
+            height: 11rem;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: gray;
+            color: rgb(214, 214, 214);
+            transition: 0.2s all ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ayo main piano!</h1>
+        <div id="note"></div>
+    </div>
+
+    <script>
+        const chords = ['a', 'c', 'd', 'e', 'f']
+        const note = document.getElementById('note')
+        chords.forEach(chord => {
+            const button = document.createElement('button')
+            button.innerText = chord
+            button.addEventListener('click', () => {
+                const sound = new Audio(`/assets/${chord}.wav`);
+                sound.play()
+            })
+            note.appendChild(button)
+        })
+    </script>
+</body>
+</html>
